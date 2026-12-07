@@ -59,7 +59,7 @@ Validation: nominee id must be one of the six; device ids must be 8–64 chars o
 - **Repository:** https://github.com/wiwkrakrs/pbb-collab-poll (public, `main` branch served from the repo root)
 - GitHub Pages is static, so it runs the local-ballot mode; the shared tally needs the Node server.
 - Public link with the shared tally (live while this machine keeps the server and tunnel running):
-  `https://1837638f93f66fae-180-190-125-173.serveousercontent.com/?serveo-skip-browser-warning=true`
+  `https://9a30ca1c940e93ed-180-190-125-173.serveousercontent.com/?serveo-skip-browser-warning=true`
 - The `?serveo-skip-browser-warning=true` query sets a cookie and redirects to `/`; share it with that param so visitors skip the tunnel warning.
 - OpenCode artifact: `art_24e48fa43001HJ68A8XzOyA3mC` at `/api/experimental/artifacts/art_24e48fa43001HJ68A8XzOyA3mC/view/` — static, local ballots only.
 
