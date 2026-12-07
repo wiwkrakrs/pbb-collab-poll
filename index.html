@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PBB 3.0 Collab — Fan Vote</title>
+<meta name="description" content="Fan poll for the PBB 3.0 Collab nominees: Shea, Race, Lorelaine, Raheel, Mikee, and Bela. Tap the scoreboard, cast your vote, watch the standings." />
+<meta name="theme-color" content="#fdf7e9" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="PBB 3.0 Collab — Fan Vote" />
+<meta property="og:description" content="Sino ang bet mo? Vote for Shea, Race, Lorelaine, Raheel, Mikee, or Bela and watch the standings." />
+<meta name="twitter:card" content="summary" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0e1733;
+    --ink-2:#1d2b52;
+    --paper:#fdf7e9;
+    --paper-2:#fffdf6;
+    --blue:#1746c8;
+    --blue-deep:#0b2a86;
+    --red:#d81f34;
+    --red-deep:#8d0f1f;
+    --yellow:#ffd21e;
+    --yellow-deep:#f2a900;
+    --mint:#138a6b;
+    --line:#0e1733;
+    --radius:18px;
+    --display:"Archivo Black","Arial Black",Impact,system-ui,sans-serif;
+    --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --shadow-hard:6px 6px 0 var(--ink);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:clip}
+  body{
+    margin:0;
+    font-family:var(--body);
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 8% -8%, rgba(255,210,30,.35), transparent 60%),
+      radial-gradient(1000px 560px at 100% 4%, rgba(216,31,52,.16), transparent 58%),
+      radial-gradient(900px 520px at 50% 100%, rgba(23,70,200,.10), transparent 60%),
+      var(--paper);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:radial-gradient(rgba(14,23,51,.16) .7px, transparent .7px);
+    background-size:22px 22px;
+    opacity:.28;
+  }
+  img{max-width:100%;display:block}
+  button{font:inherit;color:inherit}
+  ::selection{background:var(--yellow);color:var(--ink)}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:12px clamp(16px,4vw,40px);
+    background:rgba(253,247,233,.86);
+    backdrop-filter:blur(12px);
+    border-bottom:2px solid var(--ink);
+  }
+  .brand{display:flex; align-items:center; gap:12px; min-width:0}
+  .mark{
+    display:grid; place-items:center;
+    background:var(--blue); color:#fff;
+    border:2.5px solid var(--ink);
+    border-radius:10px;
+    padding:7px 10px 6px;
+    font-family:var(--display); font-size:14px; letter-spacing:.04em;
+    box-shadow:3px 3px 0 var(--ink);
+    line-height:1;
+    white-space:nowrap;
+  }
+  .mark b{color:var(--yellow)}
+  .brand-txt{display:flex; flex-direction:column; line-height:1.05; min-width:0}
+  .brand-txt strong{font-family:var(--display); font-size:14px; letter-spacing:.06em}
+  .brand-txt span{font-size:10px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-2); opacity:.62}
+  .top-actions{display:flex; align-items:center; gap:10px}
+  .pill{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--paper-2);
+    border:2px solid var(--ink);
+    border-radius:999px;
+    padding:7px 14px 7px 11px;
+    font-size:12.5px; font-weight:700;
+    box-shadow:2px 2px 0 var(--ink);
+    white-space:nowrap;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(216,31,52,.6);animation:live 2s infinite}
+  @keyframes live{0%{box-shadow:0 0 0 0 rgba(216,31,52,.55)}70%{box-shadow:0 0 0 8px rgba(216,31,52,0)}100%{box-shadow:0 0 0 0 rgba(216,31,52,0)}}
+  .pill b{font-family:var(--display); font-size:13px}
+  .btn{
+    border:2px solid var(--ink); border-radius:999px;
+    background:var(--paper-2);
+    padding:8px 16px; font-weight:700; font-size:12.5px;
+    cursor:pointer; box-shadow:2px 2px 0 var(--ink);
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+  .btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+  .btn:focus-visible,.chip:focus-visible,.hotspot:focus-visible,.vote-btn:focus-visible{outline:3px solid var(--yellow-deep);outline-offset:3px}
+  @media (max-width:640px){
+    .topbar{padding:10px 14px;gap:10px}
+    .brand{gap:9px}
+    .mark{padding:6px 8px 5px;font-size:12px;border-radius:8px;box-shadow:2px 2px 0 var(--ink)}
+    .brand-txt strong{font-size:11px;letter-spacing:.03em}
+    .brand-txt span{display:none}
+    .top-actions{gap:8px}
+    .pill{padding:6px 10px 6px 9px;font-size:11px;gap:6px}
+    .btn{padding:7px 12px;font-size:11px}
+  }
+
+  /* ---------- hero ---------- */
+  main{position:relative; z-index:1; width:min(1180px,calc(100% - 32px)); margin:0 auto; padding:clamp(28px,4vw,48px) 0 80px}
+  .hero{text-align:center}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:11px; font-weight:800; letter-spacing:.24em; text-transform:uppercase;
+    background:var(--ink); color:var(--paper);
+    border-radius:999px; padding:7px 14px; margin:0 0 18px;
+  }
+  .eyebrow i{width:6px;height:6px;background:var(--yellow);border-radius:50%;not-italic:0;display:inline-block}
+  h1{
+    font-family:var(--display);
+    font-size:clamp(2.3rem,6.4vw,4.6rem);
+    line-height:.98; letter-spacing:-.02em;
+    margin:0 0 14px;
+    text-wrap:balance;
+  }
+  h1 .hl{background:var(--yellow); padding:0 .1em .04em; border-radius:8px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+  .lede{max-width:52ch;margin:0 auto 26px;font-size:clamp(14px,1.6vw,16.5px);line-height:1.55;color:var(--ink-2);opacity:.82;text-wrap:pretty}
+  .lede b{opacity:1}
+
+  /* ---------- poster stage ---------- */
+  .frame{
+    position:relative;
+    border:3px solid var(--ink);
+    border-radius:calc(var(--radius) + 4px);
+    background:var(--paper-2);
+    box-shadow:10px 10px 0 var(--yellow), 0 30px 60px -30px rgba(14,23,51,.55);
+    overflow:hidden;
+  }
+  .stage{position:relative; aspect-ratio:1600/898; background:#f7e9d2}
+  .stage > img{width:100%;height:100%;object-fit:cover}
+  .hotspots{position:absolute; inset:0}
+  .hotspot{
+    position:absolute;
+    left:calc(var(--x) * 1%);
+    top:calc(var(--y) * 1%);
+    width:calc(var(--w) * 1%);
+    height:calc(var(--h) * 1%);
+    padding:0; border:0; background:transparent; cursor:pointer;
+    border-radius:10px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .hotspot::before{
+    content:""; position:absolute; inset:0; border-radius:10px;
+    border:3px solid transparent;
+    transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .hotspot:hover::before,.hotspot:focus-visible::before{
+    border-color:var(--yellow);
+    box-shadow:0 0 0 3px rgba(14,23,51,.85), inset 0 0 0 2px rgba(255,255,255,.35);
+    background:rgba(255,210,30,.06);
+  }
+  .hotspot[aria-pressed="true"]::before{
+    border-color:var(--yellow);
+    box-shadow:0 0 0 3px var(--ink), inset 0 0 0 2px rgba(255,255,255,.4), 0 0 30px rgba(255,210,30,.55);
+    background:rgba(255,210,30,.10);
+  }
+  .hotspot[disabled]{cursor:default}
+  .badge{
+    position:absolute; top:-9px; right:-9px;
+    width:30px; height:30px; border-radius:50%;
+    display:grid; place-items:center;
+    background:var(--paper-2); color:var(--ink);
+    border:2.5px solid var(--ink);
+    box-shadow:0 3px 0 rgba(14,23,51,.35);
+    transition:transform .15s ease, background .15s ease;
+    z-index:2;
+  }
+  .badge svg{width:14px;height:14px;display:block}
+  .hotspot[data-group="KAPUSO"] .badge{background:var(--blue);color:#fff;border-color:var(--ink)}
+  .hotspot[data-group="KAPAMILYA"] .badge{background:var(--red);color:#fff;border-color:var(--ink)}
+  .hotspot:hover .badge,.hotspot:focus-visible .badge{transform:scale(1.14) rotate(6deg);background:var(--yellow);color:var(--ink)}
+  .hotspot[aria-pressed="true"] .badge{background:var(--yellow);color:var(--ink);transform:scale(1.14)}
+  @media (max-width:900px){
+    .badge{display:none}
+  }
+  .stage-flag{
+    position:absolute; left:14px; bottom:14px;
+    display:inline-flex; align-items:center; gap:7px;
+    background:rgba(14,23,51,.82); color:#fff;
+    backdrop-filter:blur(6px);
+    border-radius:999px; padding:6px 12px;
+    font-size:10px; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+    pointer-events:none;
+  }
+  .stage-flag svg{width:12px;height:12px}
+  .hint{margin:18px 0 0; font-size:12.5px; font-weight:600; color:var(--ink-2); opacity:.62}
+
+  /* ---------- ballot ---------- */
+  .ballot{
+    margin-top:clamp(30px,5vw,54px);
+    background:var(--paper-2);
+    border:3px solid var(--ink);
+    border-radius:var(--radius);
+    padding:clamp(18px,3vw,28px);
+    box-shadow:var(--shadow-hard);
+  }
+  .ballot-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .ballot-head h2{font-family:var(--display);font-size:clamp(1.15rem,2.4vw,1.5rem);margin:0;letter-spacing:-.01em}
+  .muted{font-size:12.5px;font-weight:600;color:var(--ink-2);opacity:.6}
+  .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .chip{
+    position:relative; display:flex; align-items:center; gap:11px;
+    text-align:left; cursor:pointer;
+    background:var(--paper);
+    border:2px solid var(--ink);
+    border-radius:14px;
+    padding:12px 13px;
+    box-shadow:3px 3px 0 var(--ink);
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease, opacity .12s ease;
+    overflow:hidden;
+  }
+  .chip::after{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:5px;
+    background:var(--group,var(--blue));
+  }
+  .chip:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+  .chip:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+  .chip .swatch{
+    width:34px;height:34px;flex:0 0 34px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--group,var(--blue)); color:#fff;
+    font-family:var(--display); font-size:13px;
+    border:2px solid var(--ink);
+  }
+  .chip .who{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+  .chip .who b{font-family:var(--display);font-size:13.5px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chip .who small{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);opacity:.55}
+  .chip .check{
+    margin-left:auto; width:20px;height:20px;flex:0 0 20px;border-radius:50%;
+    border:2px solid rgba(14,23,51,.28);
+    display:grid;place-items:center;color:transparent;
+  }
+  .chip .check svg{width:11px;height:11px}
+  .chip[aria-pressed="true"]{
+    background:var(--ink); color:var(--paper);
+    box-shadow:4px 4px 0 var(--yellow);
+    transform:translate(-1px,-1px);
+  }
+  .chip[aria-pressed="true"] .who small{color:var(--paper);opacity:.66}
+  .chip[aria-pressed="true"] .swatch{background:var(--yellow);color:var(--ink)}
+  .chip[aria-pressed="true"] .check{border-color:var(--yellow);background:var(--yellow);color:var(--ink)}
+  .chips.locked .chip:not([aria-pressed="true"]){opacity:.42}
+  .chips.locked .chip{cursor:not-allowed}
+  .vote-row{margin-top:16px;display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}
+  .vote-btn{
+    flex:1 1 280px;
+    border:3px solid var(--ink); border-radius:14px;
+    background:var(--blue); color:#fff;
+    font-family:var(--display); font-size:clamp(1rem,2.2vw,1.2rem); letter-spacing:.03em;
+    padding:16px 22px;
+    cursor:pointer;
+    box-shadow:5px 5px 0 var(--ink);
+    transition:transform .12s ease, box-shadow .12s ease, background .15s ease, color .15s ease;
+    text-transform:uppercase;
+  }
+  .vote-btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);background:var(--blue-deep)}
+  .vote-btn:active:not(:disabled){transform:translate(1px,1px);box-shadow:3px 3px 0 var(--ink)}
+  .vote-btn:disabled{background:#e7dfcd;color:rgba(14,23,51,.42);box-shadow:5px 5px 0 rgba(14,23,51,.2);cursor:default}
+  .vote-btn.voted{background:var(--mint)}
+  .fine{margin:12px 0 0;font-size:11.5px;color:var(--ink-2);opacity:.55;font-weight:500}
+  .confirm{
+    margin-top:16px; display:none; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    border:2px dashed rgba(14,23,51,.35); border-radius:14px; padding:14px 16px;
+    background:rgba(19,138,107,.08);
+  }
+  .confirm.show{display:flex}
+  .confirm .txt{display:flex;align-items:center;gap:12px;font-weight:600;font-size:13.5px}
+  .confirm .tick{width:34px;height:34px;border-radius:50%;background:var(--mint);color:#fff;display:grid;place-items:center;border:2px solid var(--ink);flex:0 0 34px}
+  .confirm .tick svg{width:16px;height:16px}
+  .link-btn{border:0;background:none;padding:4px 2px;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;border-bottom:2px solid currentColor;color:var(--ink)}
+  .link-btn:hover{color:var(--red)}
+
+  /* compact ballot on phones - placed after the base chip rules so it wins */
+  @media (max-width:760px){
+    .chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .chip{padding:10px;gap:9px;border-radius:12px}
+    .chip .swatch{width:28px;height:28px;flex-basis:28px;font-size:10.5px;border-width:1.5px}
+    .chip .who b{font-size:12px}
+    .chip .who small{font-size:9px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .chip .check{display:none}
+    .stage-flag{display:none}
+  }
+
+  /* ---------- standings ---------- */
+  .standings{
+    margin-top:clamp(30px,5vw,54px);
+    background:var(--paper-2);
+    border:3px solid var(--ink);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-hard);
+    overflow:hidden;
+  }
+  .stand-head{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    padding:18px clamp(16px,3vw,26px);
+    border-bottom:3px solid var(--ink);
+    background:var(--ink); color:var(--paper);
+  }
+  .stand-title{display:flex;align-items:center;gap:12px}
+  .stand-title h2{font-family:var(--display);font-size:clamp(1.05rem,2.2vw,1.35rem);margin:0;letter-spacing:.01em}
+  .stand-title .live{font-size:9.5px;font-weight:800;letter-spacing:.16em;background:var(--red);color:#fff;border-radius:999px;padding:4px 8px;text-transform:uppercase}
+  .stand-meta{display:flex;align-items:center;gap:14px;font-size:11.5px;font-weight:600;opacity:.72;flex-wrap:wrap}
+  .stand-meta b{font-family:var(--display);font-size:15px;opacity:1;margin-right:4px}
+  .tally{list-style:none;margin:0;padding:8px clamp(12px,2.4vw,20px) 14px}
+  .row{
+    display:grid;
+    grid-template-columns:34px minmax(0,1.25fr) minmax(0,2fr) 92px;
+    align-items:center; gap:14px;
+    padding:11px 6px;
+    border-bottom:1px dashed rgba(14,23,51,.16);
+    animation:rowIn .35s ease both;
+  }
+  .row:last-child{border-bottom:0}
+  @keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .rank{
+    width:30px;height:30px;border-radius:9px;
+    display:grid;place-items:center;
+    font-family:var(--display);font-size:12px;
+    background:var(--paper);border:2px solid var(--ink);
+  }
+  .row.lead .rank{background:var(--yellow)}
+  .who{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+  .who .nm{display:flex;align-items:center;gap:7px;font-family:var(--display);font-size:14px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .who .nm .tag{
+    font-family:var(--body);font-size:9px;font-weight:800;letter-spacing:.1em;
+    padding:2px 6px;border-radius:999px;border:1.5px solid var(--ink);
+    background:var(--group,var(--blue));color:#fff;flex:0 0 auto;
+  }
+  .who .meta{font-size:10.5px;font-weight:600;color:var(--ink-2);opacity:.52;margin-top:2px}
+  .bar{
+    position:relative; height:16px; border-radius:999px;
+    background:rgba(14,23,51,.075);
+    border:1.5px solid rgba(14,23,51,.14);
+    overflow:hidden;
+  }
+  .bar i{
+    position:absolute; inset:0 auto 0 0; width:0%;
+    border-radius:999px;
+    background:var(--group,var(--blue));
+    transition:width .7s cubic-bezier(.2,.9,.25,1);
+  }
+  .bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 55%)}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .num b{font-family:var(--display);font-size:16px}
+  .num span{display:block;font-size:10.5px;font-weight:600;opacity:.5;margin-top:1px}
+  .mine{font-size:8.5px;font-weight:800;letter-spacing:.1em;color:var(--mint);text-transform:uppercase;margin-left:6px}
+  .empty{
+    display:none; text-align:center; padding:30px 20px 34px;
+    color:var(--ink-2);
+  }
+  .empty.show{display:block}
+  .empty .big{font-family:var(--display);font-size:16px;color:var(--ink);margin:0 0 6px}
+  .empty p{margin:0;font-size:12.5px;opacity:.6;font-weight:500}
+  @media (max-width:640px){
+    .row{grid-template-columns:26px minmax(0,1fr) 74px;gap:10px}
+    .row .bar{display:none}
+    .who .nm{font-size:12.5px}
+    .num b{font-size:14px}
+    .stand-meta{font-size:10.5px}
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:34px; padding-top:22px;
+    border-top:2px solid rgba(14,23,51,.15);
+    display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    font-size:11px; font-weight:500; color:var(--ink-2); opacity:.62;
+    line-height:1.6;
+  }
+  footer p{margin:0;max-width:62ch}
+  footer .acts{display:flex;align-items:center;gap:12px}
+
+  /* ---------- toast + confetti ---------- */
+  #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px);
+    background:var(--ink); color:var(--paper);
+    border:2px solid var(--yellow);
+    border-radius:999px;
+    padding:11px 20px;
+    font-size:12.5px; font-weight:700;
+    box-shadow:0 14px 30px rgba(14,23,51,.35);
+    opacity:0; pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+    z-index:90; max-width:calc(100% - 32px); text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+    html{scroll-behavior:auto}
+    .dot{animation:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">PBB <b>3.0</b></div>
+    <div class="brand-txt">
+      <strong>COLLAB POLL</strong>
+      <span>Fan vote</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div class="pill" title="Votes recorded on this browser"><span class="dot" aria-hidden="true"></span><span><b id="totalPill">0</b> <span id="plural">votes</span></span></div>
+    <button class="btn" id="shareBtn" type="button">Share</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="title">
+    <p class="eyebrow"><i aria-hidden="true"></i> Mga nominado &middot; online poll</p>
+    <h1 id="title">Sino ang <span class="hl">bet</span> mo?</h1>
+    <p class="lede">Tap a nominee on the scoreboard, then cast your vote. <b>Mikee</b> leads the board with 17 points &mdash; but the fan poll starts from zero.</p>
+
+    <div class="frame">
+      <div class="stage" id="stage">
+        <img id="poster" src="assets/poster-web.jpg" width="1600" height="898"
+             alt="PBB 3.0 Collab nominees scoreboard. Kapuso: Bela 3 points, Mikee 17 points, Raheel 3 points. Kapamilya: Lorelaine 9 points, Race 9 points, Shea 6 points." />
+        <div class="hotspots" id="hotspots" role="group" aria-label="Scoreboard voting hotspots"></div>
+        <div class="stage-flag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-5"/><circle cx="12" cy="12" r="9"/></svg>
+          Official scoreboard
+        </div>
+      </div>
+    </div>
+    <p class="hint" id="hint">Tap a photo to pick your nominee &middot; board points shown as of the poster</p>
+  </section>
+
+  <section class="ballot" aria-labelledby="ballotTitle">
+    <div class="ballot-head">
+      <h2 id="ballotTitle">Your ballot</h2>
+      <span class="muted" id="ballotStatus">Pick one nominee</span>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="vote-row">
+      <button class="vote-btn" id="voteBtn" type="button" disabled>Pumili muna</button>
+    </div>
+    <p class="fine" id="fine">One vote per browser. Your ballot is saved on this device.</p>
+    <div class="confirm" id="confirm">
+      <div class="txt"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span id="confirmTxt">Vote counted.</span></div>
+      <button class="link-btn" id="changeBtn" type="button">Change vote</button>
+    </div>
+  </section>
+
+  <section class="standings" id="standings" aria-labelledby="standTitle">
+    <div class="stand-head">
+      <div class="stand-title">
+        <h2 id="standTitle">Live standings</h2>
+        <span class="live">Poll</span>
+      </div>
+      <div class="stand-meta">
+        <span><b id="totalStand">0</b> <span id="standWord">votes</span> cast</span>
+        <span>Board points for reference</span>
+      </div>
+    </div>
+    <div class="empty" id="empty">
+      <p class="big">Wala pang boto.</p>
+      <p>Be the first &mdash; pick a nominee above and drop your vote.</p>
+    </div>
+    <ol class="tally" id="tally"></ol>
+  </section>
+
+  <footer>
+    <p>Fan-made poll for the PBB 3.0 Collab nominees. Not affiliated with PBB, GMA Network, or ABS-CBN. Board points are taken from the scoreboard image.</p>
+    <div class="acts">
+      <button class="link-btn" id="resetBtn" type="button">Reset ballots</button>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const NOMINEES = [
+    { id: "bela",      name: "BELA",      group: "KAPUSO",    pts: 3,  x: 28.3, y: 21.2, w: 12.8, h: 27.9 },
+    { id: "mikee",     name: "MIKEE",     group: "KAPUSO",    pts: 17, x: 43.0, y: 21.2, w: 12.8, h: 27.9 },
+    { id: "raheel",    name: "RAHEEL",    group: "KAPUSO",    pts: 3,  x: 58.2, y: 21.2, w: 12.7, h: 27.9 },
+    { id: "lorelaine", name: "LORELAINE", group: "KAPAMILYA", pts: 9,  x: 28.5, y: 61.4, w: 12.4, h: 27.9 },
+    { id: "race",      name: "RACE",      group: "KAPAMILYA", pts: 9,  x: 43.6, y: 61.4, w: 12.4, h: 27.9 },
+    { id: "shea",      name: "SHEA",      group: "KAPAMILYA", pts: 6,  x: 58.2, y: 61.4, w: 12.5, h: 27.9 }
+  ];
+
+  const GROUP_COLOR = { KAPUSO: "#1746c8", KAPAMILYA: "#d81f34" };
+  const KEY = "pbb3.collab.poll.v1";
+  const byId = new Map(NOMINEES.map(n => [n.id, n]));
+  const hasReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const hotspotsEl = $("#hotspots");
+  const chipsEl = $("#chips");
+  const tallyEl = $("#tally");
+  const voteBtn = $("#voteBtn");
+  const ballotStatus = $("#ballotStatus");
+  const confirmEl = $("#confirm");
+  const confirmTxt = $("#confirmTxt");
+  const totalPill = $("#totalPill");
+  const totalStand = $("#totalStand");
+  const plural = $("#plural");
+  const emptyEl = $("#empty");
+  const toastEl = $("#toast");
+
+  let pending = null;             // nominee picked in the current, unsubmitted ballot
+  let toastTimer = null;
+
+  function freshVotes() {
+    return Object.fromEntries(NOMINEES.map(n => [n.id, 0]));
+  }
+
+  function load() {
+    const base = { votes: freshVotes(), mine: null };
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return base;
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== "object") return base;
+      for (const n of NOMINEES) {
+        const v = Number(data.votes && data.votes[n.id]);
+        base.votes[n.id] = Number.isFinite(v) && v > 0 ? Math.floor(v) : 0;
+      }
+      base.mine = byId.has(data.mine) ? data.mine : null;
+      return base;
+    } catch {
+      return base;
+    }
+  }
+
+  let state = load();
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode: keep in memory */ }
+  }
+
+  /* ---------- shared tally (present only when served by scripts/serve.mjs) ---------- */
+  const DEVICE_KEY = "pbb3.collab.device";
+  let remote = false;
+  let swapFrom = null;
+  let device = "";
+
+  try {
+    device = localStorage.getItem(DEVICE_KEY) || "";
+    if (!device) {
+      device = crypto.randomUUID ? crypto.randomUUID() : "dev-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem(DEVICE_KEY, device);
+    }
+  } catch {
+    device = "dev-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  }
+
+  function applyTally(data) {
+    if (!data || typeof data !== "object" || !data.votes) return;
+    for (const n of NOMINEES) {
+      const v = Number(data.votes[n.id]);
+      state.votes[n.id] = Number.isFinite(v) && v > 0 ? Math.floor(v) : 0;
+    }
+    if ("mine" in data) state.mine = byId.has(data.mine) ? data.mine : null;
+    save();
+  }
+
+  async function bootRemote() {
+    try {
+      const res = await fetch("/api/tally?device=" + encodeURIComponent(device), { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || typeof data !== "object" || !data.votes) return;
+      remote = true;
+      applyTally(data);
+      const fine = $("#fine");
+      if (fine) fine.textContent = "One vote per browser. Tallies are shared live from the poll server.";
+      const reset = $("#resetBtn");
+      if (reset) reset.hidden = true;
+      render();
+    } catch {
+      /* static host: ballots stay on this device */
+    }
+  }
+
+  function totalVotes() {
+    return NOMINEES.reduce((sum, n) => sum + state.votes[n.id], 0);
+  }
+
+  function fmt(n) {
+    return new Intl.NumberFormat("en-US").format(n);
+  }
+
+  function initials(name) {
+    return name.slice(0, 2);
+  }
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  /* ---------- build the interactive poster ---------- */
+  const hotspotNodes = new Map();
+  for (const n of NOMINEES) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "hotspot";
+    b.dataset.id = n.id;
+    b.dataset.group = n.group;
+    b.style.setProperty("--x", n.x);
+    b.style.setProperty("--y", n.y);
+    b.style.setProperty("--w", n.w);
+    b.style.setProperty("--h", n.h);
+    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", "Vote for " + n.name + ", " + n.group + ", " + n.pts + " board points");
+    b.innerHTML = '<span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>';
+    b.addEventListener("click", () => pick(n.id));
+    hotspotsEl.appendChild(b);
+    hotspotNodes.set(n.id, b);
+  }
+
+  /* ---------- build ballot chips ---------- */
+  const chipNodes = new Map();
+  for (const n of NOMINEES) {
+    const c = document.createElement("button");
+    c.type = "button";
+    c.className = "chip";
+    c.dataset.id = n.id;
+    c.style.setProperty("--group", GROUP_COLOR[n.group]);
+    c.setAttribute("aria-pressed", "false");
+    c.innerHTML =
+      '<span class="swatch" aria-hidden="true">' + initials(n.name) + '</span>' +
+      '<span class="who"><b>' + n.name + '</b><small>' + n.group + ' &middot; ' + n.pts + ' pts</small></span>' +
+      '<span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>';
+    c.addEventListener("click", () => pick(n.id));
+    chipsEl.appendChild(c);
+    chipNodes.set(n.id, c);
+  }
+
+  /* ---------- standings ---------- */
+  const rowNodes = new Map();
+  function buildRows() {
+    tallyEl.innerHTML = "";
+    rowNodes.clear();
+    for (const n of NOMINEES) {
+      const li = document.createElement("li");
+      li.className = "row";
+      li.style.setProperty("--group", GROUP_COLOR[n.group]);
+      li.dataset.id = n.id;
+      li.innerHTML =
+        '<div class="rank" aria-hidden="true">1</div>' +
+        '<div class="who"><span class="nm"><span class="name"></span>' +
+          '<span class="tag">' + n.group + '</span><span class="mine" hidden>Your vote</span></span>' +
+          '<span class="meta">' + n.pts + ' board pts</span></div>' +
+        '<div class="bar" aria-hidden="true"><i></i></div>' +
+        '<div class="num"><b>0</b><span>0%</span></div>';
+      tallyEl.appendChild(li);
+      rowNodes.set(n.id, li);
+    }
+  }
+  buildRows();
+
+  function ranked() {
+    return [...NOMINEES].sort((a, b) => {
+      const d = state.votes[b.id] - state.votes[a.id];
+      if (d) return d;
+      if (a.pts !== b.pts) return b.pts - a.pts;
+      return a.name.localeCompare(b.name);
+    });
+  }
+
+  function render() {
+    const total = totalVotes();
+    totalPill.textContent = fmt(total);
+    totalStand.textContent = fmt(total);
+    plural.textContent = total === 1 ? "vote" : "votes";
+    $("#standWord").textContent = plural.textContent;
+    emptyEl.classList.toggle("show", total === 0);
+
+    const sorted = ranked();
+    let place = 0;
+    for (const n of sorted) {
+      place += 1;
+      const row = rowNodes.get(n.id);
+      const votes = state.votes[n.id];
+      const pct = total > 0 ? (votes / total) * 100 : 0;
+      const shownPct = votes > 0 ? Math.max(pct, 2) : 0;
+      row.querySelector(".rank").textContent = String(place);
+      row.querySelector(".name").textContent = n.name;
+      row.querySelector(".num b").textContent = fmt(votes);
+      row.querySelector(".num span").textContent = (total ? pct.toFixed(pct >= 10 ? 0 : 1) : "0") + "%";
+      row.querySelector(".bar i").style.width = shownPct + "%";
+      row.classList.toggle("lead", place === 1 && votes > 0);
+      row.querySelector(".mine").hidden = state.mine !== n.id;
+      row.style.order = String(place);
+      tallyEl.appendChild(row);
+    }
+
+    const locked = Boolean(state.mine);
+    chipsEl.classList.toggle("locked", locked);
+
+    for (const n of NOMINEES) {
+      const chip = chipNodes.get(n.id);
+      const hot = hotspotNodes.get(n.id);
+      const isMine = state.mine === n.id;
+      const isPending = !locked && pending === n.id;
+      chip.setAttribute("aria-pressed", String(isPending || isMine));
+      chip.disabled = locked;
+      hot.setAttribute("aria-pressed", String(isPending || isMine));
+      hot.disabled = locked;
+    }
+
+    confirmEl.classList.toggle("show", locked);
+    if (locked) {
+      const n = byId.get(state.mine);
+      confirmTxt.textContent = "Vote counted: " + n.name + " (" + n.group + ").";
+      voteBtn.hidden = true;
+      ballotStatus.textContent = "Ballot submitted";
+    } else {
+      voteBtn.hidden = false;
+      ballotStatus.textContent = pending ? "Ready to submit" : "Pick one nominee";
+      if (pending) {
+        const n = byId.get(pending);
+        voteBtn.disabled = false;
+        voteBtn.classList.remove("voted");
+        voteBtn.textContent = "I-VOTE SI " + n.name;
+      } else {
+        voteBtn.disabled = true;
+        voteBtn.classList.remove("voted");
+        voteBtn.textContent = "Pumili muna";
+      }
+    }
+  }
+
+  function pick(id) {
+    if (state.mine) { toast("Isang boto lang. Change vote to switch."); return; }
+    pending = id;
+    const n = byId.get(id);
+    ballotStatus.textContent = n.name + " selected";
+    render();
+    voteBtn.focus({ preventScroll: true });
+    voteBtn.scrollIntoView({ behavior: hasReducedMotion ? "auto" : "smooth", block: "center" });
+  }
+
+  function celebrate(chosen) {
+    confetti();
+    toast("Boto counted para kay " + byId.get(chosen).name + "!");
+    setTimeout(() => {
+      $("#standings").scrollIntoView({ behavior: hasReducedMotion ? "auto" : "smooth", block: "start" });
+    }, 900);
+  }
+
+  async function castVote() {
+    if (!pending || state.mine) return;
+    const chosen = pending;
+
+    if (remote) {
+      voteBtn.disabled = true;
+      try {
+        const res = await fetch("/api/vote", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ id: chosen, device, change: Boolean(swapFrom) })
+        });
+        if (!res.ok) throw new Error("http " + res.status);
+        const data = await res.json();
+        applyTally(data);
+        pending = null;
+        swapFrom = null;
+        render();
+        celebrate(chosen);
+      } catch {
+        voteBtn.disabled = false;
+        toast("Hindi maabot ang tally. Subukan ulit.");
+      }
+      return;
+    }
+
+    state.votes[chosen] += 1;
+    state.mine = chosen;
+    pending = null;
+    save();
+    render();
+    celebrate(chosen);
+  }
+
+  function changeVote() {
+    if (!state.mine) return;
+
+    if (remote) {
+      swapFrom = state.mine;
+      state.mine = null;
+      save();
+      render();
+      ballotStatus.textContent = "Pick a new nominee";
+      toast("Pick a new nominee. Your vote switches on confirm.");
+      return;
+    }
+
+    const old = state.mine;
+    state.votes[old] = Math.max(0, state.votes[old] - 1);
+    state.mine = null;
+    save();
+    render();
+    ballotStatus.textContent = "Pick another nominee";
+    toast("Vote cleared. Pick again.");
+  }
+
+  voteBtn.addEventListener("click", castVote);
+  $("#changeBtn").addEventListener("click", changeVote);
+
+  $("#resetBtn").addEventListener("click", () => {
+    if (remote) { toast("Shared tally — server votes cannot be reset here."); return; }
+    if (!window.confirm("Reset every ballot saved on this browser?")) return;
+    state = { votes: freshVotes(), mine: null };
+    pending = null;
+    save();
+    render();
+    toast("Ballots reset.");
+  });
+
+  $("#shareBtn").addEventListener("click", async () => {
+    const data = { title: "PBB 3.0 Collab — Fan Vote", text: "Sino ang bet mo? Cast your vote.", url: location.href };
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+      await navigator.clipboard.writeText(location.href);
+      toast("Link copied.");
+    } catch {
+      toast("Copy the address bar to share.");
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+    const idx = Number(e.key);
+    if (idx >= 1 && idx <= NOMINEES.length) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      pick(NOMINEES[idx - 1].id);
+      e.preventDefault();
+    } else if (e.key === "Enter" && !state.mine && pending && document.activeElement === document.body) {
+      castVote();
+    }
+  });
+
+  /* ---------- confetti ---------- */
+  const canvas = $("#confetti");
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+  let raf = null;
+  const COLORS = ["#ffd21e", "#1746c8", "#d81f34", "#138a6b", "#ffffff", "#0e1733"];
+
+  function sizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(innerWidth * dpr);
+    canvas.height = Math.floor(innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  sizeCanvas();
+  addEventListener("resize", sizeCanvas);
+
+  function confetti() {
+    if (hasReducedMotion) return;
+    const w = innerWidth;
+    const h = innerHeight;
+    particles = [];
+    const origins = [
+      { x: w * 0.5, y: h * 0.42, spread: 1 },
+      { x: w * 0.08, y: h * 0.62, spread: 0.7, angle: -0.9 },
+      { x: w * 0.92, y: h * 0.62, spread: 0.7, angle: -2.2 }
+    ];
+    for (let o = 0; o < origins.length; o++) {
+      const org = origins[o];
+      const count = o === 0 ? 90 : 45;
+      for (let i = 0; i < count; i++) {
+        const a = (org.angle ?? -Math.PI / 2) + (Math.random() - 0.5) * 1.5 * org.spread;
+        const sp = 7 + Math.random() * 12;
+        particles.push({
+          x: org.x, y: org.y,
+          vx: Math.cos(a) * sp * (o === 0 ? 1 : 1.1),
+          vy: Math.sin(a) * sp,
+          w: 5 + Math.random() * 6,
+          h: 8 + Math.random() * 7,
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.3,
+          color: COLORS[(Math.random() * COLORS.length) | 0],
+          life: 1
+        });
+      }
+    }
+    if (raf) cancelAnimationFrame(raf);
+    const start = performance.now();
+    const tick = (now) => {
+      const elapsed = now - start;
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (const p of particles) {
+        p.vy += 0.22;
+        p.vx *= 0.995;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        p.life = Math.max(0, 1 - elapsed / 2400);
+        ctx.save();
+        ctx.globalAlpha = p.life;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      if (elapsed < 2400) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        raf = null;
+      }
+    };
+    raf = requestAnimationFrame(tick);
+  }
+
+  render();
+  bootRemote();
+})();
+</script>
+</body>
+</html>

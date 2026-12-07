@@ -1,0 +1,12 @@
+{
+  "name": "pbb-3-collab-poll",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fan voting poll for the PBB 3.0 Collab nominees, built on the scoreboard image.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

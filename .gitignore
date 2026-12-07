@@ -1,0 +1,8 @@
+﻿node_modules/
+bin/
+data/
+dist/
+shot-*.png
+crop.png
+test-voted.html
+artifact.json
